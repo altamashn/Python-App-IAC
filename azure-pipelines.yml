@@ -21,6 +21,7 @@ stages:
             inputs:
               provider: 'azurerm'
               command: 'init'
+              workingDirectory: 'Terraform/Environments/Dev'
               backendServiceArm: 'Azure subscription 1(65c569c7-323b-4b81-b3f4-d3e988082931)'
               backendAzureRmResourceGroupName: '$(resource_group_name)'
               backendAzureRmStorageAccountName: '$(storage_account_name)'
@@ -29,11 +30,13 @@ stages:
           - task: TerraformTask@5
             displayName: "Terraform Validation Dev"
             inputs:
+              workingDirectory: 'Terraform/Environments/Dev'
               provider: 'azurerm'
               command: 'validate'
           - task: TerraformTask@5
             displayName: "Terraform Format Dev"
             inputs:
+              workingDirectory: 'Terraform/Environments/Dev'
               provider: 'azurerm'
               command: 'custom'
               outputTo: 'console'

@@ -1,0 +1,8 @@
+location              = "west europe"
+rgname                = "altrgdev"
+appserviceplan        = "altaspdev"
+appserviceplan-ostype = "Linux"
+appserviceplansku     = "Basic B1"
+webapp-name           = "altwappdev"
+autoscale-name        = "altasdev"
+notificationemail     = "altamashj896@gmail.com"

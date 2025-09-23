@@ -8,7 +8,7 @@ variables:
 - group: "Dev-Variables"
 
 stages:
-  - stage: "Dev Build"
+  - stage: "DevBuild"
     jobs:
       - job: "DevBuildJob"
         steps:

@@ -55,13 +55,13 @@ stages:
               rootFolderOrFile: 'Terraform/Environments/Dev'
               includeRootFolder: false
               archiveType: 'zip'
-              archiveFile: '$(Build.ArtifactStagingDirectory)/devbuildoutput.zip'
+              archiveFile: '$(Build.ArtifactStagingDirectory)/devbuildoutput_$(Build.BuildId).zip'
               replaceExistingArchive: true
           - task: PublishBuildArtifacts@1
             displayName: "Publish Build Artifacts"
             inputs:
-              PathtoPublish: '$(Build.ArtifactStagingDirectory)/devbuildoutput.zip'
-              ArtifactName: 'drop'
+              PathtoPublish: '$(Build.ArtifactStagingDirectory)/devbuildoutput_$(Build.BuildId).zip'
+              ArtifactName: 'DevDrop'
               publishLocation: 'Container'
 
   - stage: "Prod_Build"
@@ -111,11 +111,11 @@ stages:
               rootFolderOrFile: 'Terraform/Environments/Prod'
               includeRootFolder: false
               archiveType: 'zip'
-              archiveFile: '$(Build.ArtifactStagingDirectory)/Prodbuildoutput.zip'
+              archiveFile: '$(Build.ArtifactStagingDirectory)/prodbuildoutput_$(Build.BuildId).zip'
               replaceExistingArchive: true
           - task: PublishBuildArtifacts@1
             displayName: "Publish Build Artifacts"
             inputs:
-              PathtoPublish: '$(Build.ArtifactStagingDirectory)/Prodbuildoutput.zip'
-              ArtifactName: 'drop'
+              PathtoPublish: '$(Build.ArtifactStagingDirectory)/prodbuildoutput_$(Build.BuildId).zip'
+              ArtifactName: 'Proddrop'
               publishLocation: 'Container'

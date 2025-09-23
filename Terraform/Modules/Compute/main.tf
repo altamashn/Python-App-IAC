@@ -1,7 +1,7 @@
 resource "azurerm_service_plan" "asp" {
   name                = var.appserviceplan
   location            = var.location
-  resource_group_name = var.location
+  resource_group_name = var.rgname
   sku_name            = var.appserviceplansku
   os_type             = var.appserviceplan-ostype
 }

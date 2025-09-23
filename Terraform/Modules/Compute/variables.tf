@@ -27,6 +27,5 @@ variable "autoscale-name" {
   description = "Name of Autoscale setting"
 }
 variable "notificationemail" {
-  type        = string
-  description = "Email to send notification"
+  type = string
 }

@@ -55,7 +55,63 @@ stages:
               rootFolderOrFile: 'Terraform/Environments/Dev'
               includeRootFolder: false
               archiveType: 'zip'
-              archiveFile: '$(Build.ArtifactStagingDirectory)/buildoutput.zip'
+              archiveFile: '$(Build.ArtifactStagingDirectory)/devbuildoutput.zip'
+              replaceExistingArchive: true
+          - task: PublishBuildArtifacts@1
+            displayName: "Publish Build Artifacts"
+            inputs:
+              PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+              ArtifactName: 'drop'
+              publishLocation: 'Container'
+
+  - stage: "Prod_Build"
+    jobs:
+      - job: "ProdBuildJob"
+        steps:
+          - task: TerraformInstaller@1
+            displayName: "Terraform latest version Install"
+            inputs:
+              terraformVersion: 'latest'
+          - task: TerraformTask@5
+            displayName: "Terraform Init Prod"
+            inputs:
+              workingDirectory: 'Terraform/Environments/Prod'
+              provider: 'azurerm'
+              command: 'init'
+              backendServiceArm: 'new-svc'
+              backendAzureRmResourceGroupName: '$(resource_group_name)'
+              backendAzureRmStorageAccountName: '$(storage_account_name)'
+              backendAzureRmContainerName: '$(container_name)'
+              backendAzureRmKey: '$(key)'
+          - task: TerraformTask@5
+            displayName: "Terraform Validation Prod"
+            inputs:
+              workingDirectory: 'Terraform/Environments/Prod'
+              provider: 'azurerm'
+              command: 'validate'
+          - task: TerraformTask@5
+            displayName: "Terraform Format Prod"
+            inputs:
+              workingDirectory: 'Terraform/Environments/Prod'
+              provider: 'azurerm'
+              command: 'custom'
+              outputTo: 'console'
+              customCommand: 'fmt'
+              environmentServiceNameAzureRM: 'new-svc'
+          - task: TerraformTask@5
+            displayName: "Terraform Plan Prod"
+            inputs:
+              workingDirectory: 'Terraform/Environments/Prod'
+              provider: 'azurerm'
+              command: 'plan'
+              environmentServiceNameAzureRM: 'new-svc'
+          - task: ArchiveFiles@2
+            displayName: "Archiving Files"
+            inputs:
+              rootFolderOrFile: 'Terraform/Environments/Prod'
+              includeRootFolder: false
+              archiveType: 'zip'
+              archiveFile: '$(Build.ArtifactStagingDirectory)/Prodbuildoutput.zip'
               replaceExistingArchive: true
           - task: PublishBuildArtifacts@1
             displayName: "Publish Build Artifacts"

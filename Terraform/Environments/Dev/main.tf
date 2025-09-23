@@ -1,0 +1,16 @@
+module "resgrp" {
+  source   = "../../Modules/Resource Group"
+  rgname   = var.rgname
+  location = var.location
+}
+module "compute" {
+  source                = "../../Modules/Compute"
+  location              = module.resgrp.rglocation
+  rgname                = module.resgrp.rgname
+  appserviceplan        = var.appserviceplan
+  appserviceplan-ostype = var.appserviceplan-ostype
+  appserviceplansku     = var.appserviceplansku
+  webapp-name           = var.webapp-name
+  autoscale-name        = var.autoscale-name
+  notificationemail     = var.notificationemail
+}

@@ -1,7 +1,7 @@
 terraform {
   required_providers {
     azurerm = {
-      source  = "hasshicorp/azurerm"
+      source  = "hashicorp/azurerm"
       version = "4.29.0"
     }
   }

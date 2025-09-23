@@ -19,11 +19,10 @@ stages:
           - task: TerraformTask@5
             displayName: "Terraform Init Dev"
             inputs:
+              workingDirectory: 'Terraform/Environments/Dev'
               provider: 'azurerm'
               command: 'init'
-              backendAzureRmUseEntraIdForAuthentication: false
-              workingDirectory: 'Terraform/Environments/Dev'
-              backendServiceArm: 'Azure subscription 1(65c569c7-323b-4b81-b3f4-d3e988082931)'
+              backendServiceArm: 'new-svc'
               backendAzureRmResourceGroupName: '$(resource_group_name)'
               backendAzureRmStorageAccountName: '$(storage_account_name)'
               backendAzureRmContainerName: '$(container_name)'
@@ -42,15 +41,14 @@ stages:
               command: 'custom'
               outputTo: 'console'
               customCommand: 'fmt'
-              environmentServiceNameAzureRM: 'Azure subscription 1(65c569c7-323b-4b81-b3f4-d3e988082931)'
+              environmentServiceNameAzureRM: 'new-svc'
           - task: TerraformTask@5
             displayName: "Terraform Plan Dev"
             inputs:
               workingDirectory: 'Terraform/Environments/Dev'
               provider: 'azurerm'
               command: 'plan'
-              commandOptions: '-var="notificationemail=$(notificationemail)"'
-              environmentServiceNameAzureRM: 'Azure subscription 1(65c569c7-323b-4b81-b3f4-d3e988082931)'
+              environmentServiceNameAzureRM: 'new-svc'
           - task: ArchiveFiles@2
             displayName: "Archiving Files"
             inputs:

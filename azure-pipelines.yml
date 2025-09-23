@@ -21,6 +21,7 @@ stages:
             inputs:
               provider: 'azurerm'
               command: 'init'
+              backendAzureRmUseEntraIdForAuthentication: false
               workingDirectory: 'Terraform/Environments/Dev'
               backendServiceArm: 'Azure subscription 1(65c569c7-323b-4b81-b3f4-d3e988082931)'
               backendAzureRmResourceGroupName: '$(resource_group_name)'

@@ -19,7 +19,7 @@ stages:
           - task: TerraformTask@5
             displayName: "Terraform Init Dev"
             inputs:
-              workingDirectory: 'Terraform/Environments/Dev'
+              workingDirectory: '$(Build.SourcesDirectory)/Terraform/Environments/Dev'
               provider: 'azurerm'
               command: 'init'
               backendServiceArm: 'new-svc'
@@ -30,13 +30,13 @@ stages:
           - task: TerraformTask@5
             displayName: "Terraform Validation Dev"
             inputs:
-              workingDirectory: 'Terraform/Environments/Dev'
+              workingDirectory: '$(Build.SourcesDirectory)/Terraform/Environments/Dev'
               provider: 'azurerm'
               command: 'validate'
           - task: TerraformTask@5
             displayName: "Terraform Format Dev"
             inputs:
-              workingDirectory: 'Terraform/Environments/Dev'
+              workingDirectory: '$(Build.SourcesDirectory)/Terraform/Environments/Dev'
               provider: 'azurerm'
               command: 'custom'
               outputTo: 'console'
@@ -45,14 +45,14 @@ stages:
           - task: TerraformTask@5
             displayName: "Terraform Plan Dev"
             inputs:
-              workingDirectory: 'Terraform/Environments/Dev'
+              workingDirectory: '$(Build.SourcesDirectory)/Terraform/Environments/Dev'
               provider: 'azurerm'
               command: 'plan'
               environmentServiceNameAzureRM: 'new-svc'
           - task: ArchiveFiles@2
             displayName: "Archiving Files"
             inputs:
-              rootFolderOrFile: 'Terraform'
+              rootFolderOrFile: $(Build.SourcesDirectory)/
               includeRootFolder: false
               archiveType: 'zip'
               archiveFile: '$(Build.ArtifactStagingDirectory)/devbuildoutput_$(Build.BuildId).zip'
@@ -60,7 +60,7 @@ stages:
           - task: PublishBuildArtifacts@1
             displayName: "Publish Build Artifacts"
             inputs:
-              PathtoPublish: '$(Build.ArtifactStagingDirectory)/devbuildoutput_$(Build.BuildId).zip'
+              PathtoPublish: '$(Build.ArtifactStagingDirectory)'
               ArtifactName: 'DevDrop'
               publishLocation: 'Container'
 
@@ -77,7 +77,7 @@ stages:
           - task: TerraformTask@5
             displayName: "Terraform Init Prod"
             inputs:
-              workingDirectory: 'Terraform/Environments/Prod'
+              workingDirectory: '$(Build.SourcesDirectory)/Terraform/Environments/Prod'
               provider: 'azurerm'
               command: 'init'
               backendServiceArm: 'new-svc'
@@ -88,13 +88,13 @@ stages:
           - task: TerraformTask@5
             displayName: "Terraform Validation Prod"
             inputs:
-              workingDirectory: 'Terraform/Environments/Prod'
+              workingDirectory: '$(Build.SourcesDirectory)/Terraform/Environments/Prod'
               provider: 'azurerm'
               command: 'validate'
           - task: TerraformTask@5
             displayName: "Terraform Format Prod"
             inputs:
-              workingDirectory: 'Terraform/Environments/Prod'
+              workingDirectory: '$(Build.SourcesDirectory)/Terraform/Environments/Prod'
               provider: 'azurerm'
               command: 'custom'
               outputTo: 'console'
@@ -103,14 +103,14 @@ stages:
           - task: TerraformTask@5
             displayName: "Terraform Plan Prod"
             inputs:
-              workingDirectory: 'Terraform/Environments/Prod'
+              workingDirectory: '$(Build.SourcesDirectory)/Terraform/Environments/Prod'
               provider: 'azurerm'
               command: 'plan'
               environmentServiceNameAzureRM: 'new-svc'
           - task: ArchiveFiles@2
             displayName: "Archiving Files"
             inputs:
-              rootFolderOrFile: 'Terraform'
+              rootFolderOrFile: $(Build.SourcesDirectory)/
               includeRootFolder: false
               archiveType: 'zip'
               archiveFile: '$(Build.ArtifactStagingDirectory)/prodbuildoutput_$(Build.BuildId).zip'
@@ -118,6 +118,6 @@ stages:
           - task: PublishBuildArtifacts@1
             displayName: "Publish Build Artifacts"
             inputs:
-              PathtoPublish: '$(Build.ArtifactStagingDirectory)/prodbuildoutput_$(Build.BuildId).zip'
+              PathtoPublish: '$(Build.ArtifactStagingDirectory)'
               ArtifactName: 'Proddrop'
               publishLocation: 'Container'

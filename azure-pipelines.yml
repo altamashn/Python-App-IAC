@@ -4,11 +4,11 @@ trigger:
 pool:
   vmImage: ubuntu-latest
 
-variables:
-- group: "Dev-Variables"
 
 stages:
   - stage: "Dev_Build"
+    variables:
+    - group: "Dev-Variables"
     jobs:
       - job: "DevBuildJob"
         steps:
@@ -65,6 +65,8 @@ stages:
               publishLocation: 'Container'
 
   - stage: "Prod_Build"
+    variables:
+    - group: "Prod-Variables"
     jobs:
       - job: "ProdBuildJob"
         steps:

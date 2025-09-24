@@ -52,7 +52,7 @@ stages:
           - task: ArchiveFiles@2
             displayName: "Archiving Files"
             inputs:
-              rootFolderOrFile: 'Terraform/Environments/Dev'
+              rootFolderOrFile: 'Terraform'
               includeRootFolder: false
               archiveType: 'zip'
               archiveFile: '$(Build.ArtifactStagingDirectory)/devbuildoutput_$(Build.BuildId).zip'
@@ -110,7 +110,7 @@ stages:
           - task: ArchiveFiles@2
             displayName: "Archiving Files"
             inputs:
-              rootFolderOrFile: 'Terraform/Environments/Prod'
+              rootFolderOrFile: 'Terraform'
               includeRootFolder: false
               archiveType: 'zip'
               archiveFile: '$(Build.ArtifactStagingDirectory)/prodbuildoutput_$(Build.BuildId).zip'

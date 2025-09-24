@@ -13,4 +13,5 @@ module "compute" {
   webapp-name           = var.webapp-name
   autoscale-name        = var.autoscale-name
   notificationemail     = data.azurerm_key_vault_secret.akvs.value
+  acrname               = var.acrname
 }

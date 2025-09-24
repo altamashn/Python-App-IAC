@@ -26,3 +26,7 @@ variable "autoscale-name" {
   type        = string
   description = "Name of Autoscale setting"
 }
+variable "acrname" {
+  type        = string
+  description = "Name of Azure container registry"
+}

@@ -33,3 +33,13 @@ variable "autoscale-name" {
 variable "notificationemail" {
   type = string
 }
+variable "docker_image_name" {
+  type        = string
+  description = "Docker image name inside ACR"
+}
+
+variable "docker_image_tag" {
+  type        = string
+  description = "Docker image tag"
+  default     = "latest"
+}

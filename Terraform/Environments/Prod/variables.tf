@@ -30,3 +30,13 @@ variable "acrname" {
   type        = string
   description = "Name of Azure container registry"
 }
+variable "docker_image_name" {
+  type        = string
+  description = "Docker image name inside ACR"
+}
+
+variable "docker_image_tag" {
+  type        = string
+  description = "Docker image tag"
+  default     = "latest"
+}

@@ -17,11 +17,26 @@ resource "azurerm_linux_web_app" "webapp" {
   name                = var.webapp-name
   location            = azurerm_service_plan.asp.location
   resource_group_name = azurerm_service_plan.asp.resource_group_name
-  site_config {
+  service_plan_id     = azurerm_service_plan.asp.id
 
+  site_config {
+    always_on = true
+    app_command_line = "python main.py"
+
+    application_stack {
+      docker_image_name        = "${var.docker_image_name}:${var.docker_image_tag}"
+      docker_registry_url      = "https://${azurerm_container_registry.acr.login_server}"
+      docker_registry_username = azurerm_container_registry.acr.admin_username
+      docker_registry_password = azurerm_container_registry.acr.admin_password
+    }
   }
-  service_plan_id = azurerm_service_plan.asp.id
+
+  app_settings = {
+    WEBSITES_ENABLE_APP_SERVICE_STORAGE = "false"
+    "SCM_DO_BUILD_DURING_DEPLOYMENT"      = "true"
+  }
 }
+/*
 resource "azurerm_monitor_autoscale_setting" "autoscale" {
   name                = var.autoscale-name
   location            = azurerm_service_plan.asp.location
@@ -79,3 +94,4 @@ resource "azurerm_monitor_autoscale_setting" "autoscale" {
     }
   }
 }
+*/

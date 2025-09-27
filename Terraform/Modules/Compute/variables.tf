@@ -7,7 +7,7 @@ variable "location" {
   description = "Location of resource group"
 }
 variable "acrname" {
-  type = string
+  type        = string
   description = "Name of Azure container registry"
 }
 variable "appserviceplan" {

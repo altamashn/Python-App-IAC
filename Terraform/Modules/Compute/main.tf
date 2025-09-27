@@ -20,7 +20,7 @@ resource "azurerm_linux_web_app" "webapp" {
   service_plan_id     = azurerm_service_plan.asp.id
 
   site_config {
-    always_on = true
+    always_on        = true
     app_command_line = "python main.py"
 
     application_stack {
@@ -33,7 +33,7 @@ resource "azurerm_linux_web_app" "webapp" {
 
   app_settings = {
     WEBSITES_ENABLE_APP_SERVICE_STORAGE = "false"
-    "SCM_DO_BUILD_DURING_DEPLOYMENT"      = "true"
+    "SCM_DO_BUILD_DURING_DEPLOYMENT"    = "true"
   }
 }
 resource "azurerm_monitor_autoscale_setting" "autoscale" {

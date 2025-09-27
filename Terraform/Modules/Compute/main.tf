@@ -36,7 +36,6 @@ resource "azurerm_linux_web_app" "webapp" {
     "SCM_DO_BUILD_DURING_DEPLOYMENT"      = "true"
   }
 }
-/*
 resource "azurerm_monitor_autoscale_setting" "autoscale" {
   name                = var.autoscale-name
   location            = azurerm_service_plan.asp.location
@@ -94,4 +93,3 @@ resource "azurerm_monitor_autoscale_setting" "autoscale" {
     }
   }
 }
-*/
